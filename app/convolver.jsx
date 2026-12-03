@@ -67,7 +67,7 @@ export default function Convolver() {
 
         setIsLoading(true);
 
-        await ffmpegRef.current.writeFile("source.mp3", await fetchFile(source));
+        await ffmpegRef.current.writeFile(source.name, await fetchFile(source));
 
         let impulseResponseFile = null;
 
@@ -92,7 +92,14 @@ export default function Convolver() {
                 break;
         }
 
-        await ffmpegRef.current.writeFile("impulse-response.wav", await fetchFile(impulseResponseFile));
+        const impulseResponseFileName = impulseResponse === "custom"
+            ? data.get("customImpulseResponse").name
+            : "impulse-response.wav";
+
+        await ffmpegRef.current.writeFile(
+            impulseResponseFileName,
+            await fetchFile(impulseResponseFile)
+        );
 
         function onProgress({ progress: _progress }) {
             if (_progress >= 0 && _progress <= 1) {
@@ -105,9 +112,9 @@ export default function Convolver() {
 
         await ffmpegRef.current.exec([
             "-i",
-            "source.mp3",
+            source.name,
             "-i",
-            "impulse-response.wav",
+            impulseResponseFileName,
             "-filter_complex",
             `[0:a][1:a]afir,volume=10`,
             "-c:a",
