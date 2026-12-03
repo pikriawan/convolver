@@ -157,8 +157,8 @@ export default function Convolver() {
         <div className="flex flex-col gap-8 items-center">
             <Form className="w-full flex flex-col gap-6" onSubmit={onSubmit}>
                 <Field>
-                    <FieldLabel htmlFor={sourceId}>Masukkan audiomu (.mp3)</FieldLabel>
-                    <Input type="file" id={sourceId} name="source" accept=".mp3,audio/mpeg" required />
+                    <FieldLabel htmlFor={sourceId}>Masukkan audiomu</FieldLabel>
+                    <Input type="file" id={sourceId} name="source" accept="audio/*" required />
                 </Field>
                 <Field className="gap-2" name="impulseResponse" render={(props) => <Fieldset {...props} />}>
                     <FieldLabel>Efek (impulse response)</FieldLabel>
@@ -197,9 +197,9 @@ export default function Convolver() {
                             <Field className="w-full">
                                 <FieldLabel>
                                     <Radio value="custom" />
-                                    Kustom (.wav)
+                                    Kustom
                                 </FieldLabel>
-                                <Input className={customImpulseResponseSelected ? "" : "hidden"} type="file" id={customImpulseResponseId} name="customImpulseResponse" accept=".wav,audio/wav" required={customImpulseResponseSelected} />
+                                <Input className={customImpulseResponseSelected ? "" : "hidden"} type="file" id={customImpulseResponseId} name="customImpulseResponse" accept="audio/*" required={customImpulseResponseSelected} />
                             </Field>
                         </FieldItem>
                     </RadioGroup>
