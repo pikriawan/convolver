@@ -12,8 +12,8 @@ export default function HomePage() {
                 <h1 className="text-center text-[3rem] font-medium tracking-tight">Convolver</h1>
                 <p className="text-center">Rasakan efek audio seolah-olah diputar di aula konser, menara, atau auditorium.</p>
                 <div className="flex flex-col gap-6">
-                    <AudioPlayer title="Contoh tanpa convolver" src="/examples/without-convolver.mp3" loop />
-                    <AudioPlayer title="Contoh dengan convolver" src="/examples/with-convolver.mp3" loop />
+                    <AudioPlayer title="Contoh tanpa convolver" src="/examples/without-convolver.mp3" />
+                    <AudioPlayer title="Contoh dengan convolver" src="/examples/with-convolver.mp3" />
                 </div>
                 <span className="w-2 h-2 bg-neutral-800 ring ring-neutral-700 rounded-xs absolute bottom-0 left-0 -translate-x-[calc(50%+0.03125rem)] translate-y-[calc(50%+0.03125rem)] z-10" />
                 <span className="w-2 h-2 bg-neutral-800 ring ring-neutral-700 rounded-xs absolute bottom-0 right-0 translate-x-[calc(50%+0.03125rem)] translate-y-[calc(50%+0.03125rem)] z-10" />

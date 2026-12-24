@@ -1,16 +1,18 @@
 "use client";
 
-import { Download, Pause, Play } from "lucide-react";
+import { Download, Pause, Play, Repeat2Icon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardPanel } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 import { Spinner } from "@/components/ui/spinner";
+import { Toggle } from "@/components/ui/toggle";
 
-export function AudioPlayer({ src, title, loop = false, downloadable = false }) {
+export function AudioPlayer({ src, title, loop: defaultLoop = false, downloadable = false }) {
     const audioRef = useRef(null);
     const [canPlay, setCanPlay] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
+    const [loop, setLoop] = useState(defaultLoop);
     const [currentTime, setCurrentTime] = useState(0);
     const [duration, setDuration] = useState(0);
 
@@ -31,7 +33,6 @@ export function AudioPlayer({ src, title, loop = false, downloadable = false }) 
 
         const audio = new Audio(src);
         audioRef.current = audio;
-        audioRef.current.loop = loop;
 
         function onCanPlay() {
             setCanPlay(true);
@@ -70,9 +71,15 @@ export function AudioPlayer({ src, title, loop = false, downloadable = false }) 
             audioRef.current.load();
             audioRef.current = null;
         };
-    }, [src, loop, downloadable]);
+    }, [src, downloadable]);
 
-    async function onToggle() {
+    useEffect(() => {
+        if (audioRef.current) {
+            audioRef.current.loop = loop;
+        }
+    }, [src, loop]);
+
+    async function onTogglePlay() {
         if (!audioRef.current || !canPlay) {
             return;
         }
@@ -87,6 +94,10 @@ export function AudioPlayer({ src, title, loop = false, downloadable = false }) 
         } catch (error) {
             console.log(error);
         }
+    }
+
+    function onToggleLoop() {
+        setLoop((loop) => !loop);
     }
 
     function download() {
@@ -139,13 +150,16 @@ export function AudioPlayer({ src, title, loop = false, downloadable = false }) 
                         <Slider value={currentTime} onValueChange={onValueChange} max={duration > 0 ? duration : 100} disabled={!canPlay} />
                     </div>
                     <div className="flex  justify-center gap-2">
-                        <Button className="aspect-square" variant="outline" onClick={onToggle} disabled={!canPlay}>
+                        <Button className="aspect-square" variant="outline" onClick={onTogglePlay} disabled={!canPlay}>
                             {canPlay ? (
                                 isPlaying ? <Pause fill="currentColor" /> : <Play fill="currentColor" />
                             ) : (
                                 <Spinner />
                             )}
                         </Button>
+                        <Toggle className="aspect-square" variant="outline" onClick={onToggleLoop} pressed={loop} disabled={!canPlay}>
+                            <Repeat2Icon />
+                        </Toggle>
                         {downloadable && (
                             <Button className="aspect-square" variant="outline" onClick={download} disabled={!canPlay}>
                                 {canPlay ? (

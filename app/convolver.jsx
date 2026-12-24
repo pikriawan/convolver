@@ -239,10 +239,10 @@ export default function Convolver() {
             {sourceURL && outputURL && (
                 <div className="w-full flex flex-col gap-6">
                     {sourceURL && (
-                        <AudioPlayer src={sourceURL} title="Sebelum" loop downloadable />
+                        <AudioPlayer src={sourceURL} title="Sebelum" downloadable />
                     )}
                     {outputURL && (
-                        <AudioPlayer src={outputURL} title="Sesudah" loop downloadable />
+                        <AudioPlayer src={outputURL} title="Sesudah" downloadable />
                     )}
                 </div>
             )}
