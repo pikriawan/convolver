@@ -21,6 +21,7 @@ export default function Convolver() {
     const [loaded, setLoaded] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [speed, setSpeed] = useState(1);
+    const [prevSourceName, setPrevSourceName] = useState(null);
     const [sourceURL, setSourceURL] = useState(null);
     const [outputURL, setOutputURL] = useState(null);
     const [customImpulseResponseSelected, setCustomImpulseResponseSelected] = useState(false);
@@ -64,6 +65,12 @@ export default function Convolver() {
         const source = data.get("source");
         const impulseResponse = data.get("impulseResponse");
         const speed = data.get("speed");
+
+        if (prevSourceName) {
+            ffmpegRef.current.deleteFile(prevSourceName);
+        }
+
+        setPrevSourceName(source.name);
 
         setIsLoading(true);
 
