@@ -3,7 +3,7 @@ const path = require("node:path");
 
 const sources = [
     path.resolve("node_modules/@ffmpeg/core/dist/umd/ffmpeg-core.js"),
-    path.resolve("node_modules/@ffmpeg/core/dist/umd/ffmpeg-core.wasm")
+    path.resolve("node_modules/@ffmpeg/core/dist/esm/ffmpeg-core.wasm")
 ];
 
 fs.mkdirSync(path.resolve("public/assets"), { recursive: true });
